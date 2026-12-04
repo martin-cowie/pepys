@@ -12,6 +12,7 @@ use std::sync::mpsc;
 use std::time::Duration;
 
 use crate::config::PiCameraConfig;
+use crate::mediamtx;
 use crate::nics;
 
 #[dynamic]
@@ -70,7 +71,12 @@ pub struct PiCameraAdapter {
 
 impl PiCameraAdapter {
     pub fn new(pi_camera: &PiCameraConfig, username: &str, password: &str) -> Self {
-        let args = pi_camera.get_command(username, password);
+        let config = mediamtx::render_config(pi_camera.port, &pi_camera.domain, username, password);
+        let config_path = mediamtx::write_temp_file(&config)
+            .unwrap_or_else(|err|panic!("Cannot write MediaMTX configuration: {}", err));
+        info!("Wrote MediaMTX configuration to {}", config_path.display());
+
+        let args = pi_camera.get_command(username, password, &config_path.to_string_lossy());
         let child = Self::start_and_log_rtsp_server(&args)
             .unwrap_or_else(|err|panic!("Cannot start RTSP server '{}': {}", args[0], err));
         let child_pid = child.id().unwrap();

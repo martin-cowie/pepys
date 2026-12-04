@@ -3,6 +3,7 @@ mod web_services;
 mod rpi;
 mod camera;
 mod config;
+mod mediamtx;
 mod nics;
 
 use camera::{CameraAdapter, TestCameraAdapter, PiCameraAdapter};

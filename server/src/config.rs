@@ -37,12 +37,20 @@ pub struct PiCameraConfig {
 }
 
 impl PiCameraConfig {
-    // Get the interpolated command line
-    pub fn get_command(&self, username: &str, password: &str) -> Vec<String> {
+    /// Get the command line, with its `${...}` variables replaced.
+    ///
+    /// * `username`, `password` - the values of `${user}` and `${password}`.
+    /// * `config_path` - the value of `${config}`.
+    ///
+    /// # Panics
+    ///
+    /// Panics if the command names an unknown variable.
+    pub fn get_command(&self, username: &str, password: &str, config_path: &str) -> Vec<String> {
         self.command.iter().map(|elem| {
             let result = VARIABLE_REGEX.replace_all(elem, |caps: &Captures| {
                 let var_name = &caps[1];
                 match var_name {
+                    "config" => config_path.to_string(),
                     "domain" => self.domain.to_string(),
                     "password" => password.to_string(),
                     "port" => self.port.to_string(),
@@ -78,8 +86,7 @@ impl Default for Config {
 impl Default for PiCameraConfig {
     fn default() -> Self {
         Self {
-            command: vec!["v4l2rtspserver", "-P", "${port}", "-u", "${domain}", "-W", "1280", "-H", "720", "-U", "${user}:${password}", "/dev/video0"]
-                .into_iter().map(|str| str.to_string()).collect(),
+            command: ["mediamtx", "${config}"].map(String::from).to_vec(),
             domain: "camera".into(),
             port: 8554,
         }
@@ -127,13 +134,13 @@ mod test {
     #[test]
     pub fn test_pi_camera_interp() {
         let pi_camera = PiCameraConfig {
-            command: vec!["[${port}]".to_string(), "bar".to_string(), "${password}-${user}".to_string()],
+            command: vec!["[${port}]".to_string(), "bar".to_string(), "${password}-${user}".to_string(), "${config}".to_string()],
             domain: "some_domain".into(),
             port: 1234,
         };
 
-        let command = pi_camera.get_command("some_user", "some_password");
-        assert_eq!(command, vec!["[1234]", "bar", "some_password-some_user"]);
+        let command = pi_camera.get_command("some_user", "some_password", "some_path");
+        assert_eq!(command, vec!["[1234]", "bar", "some_password-some_user", "some_path"]);
     }
 
     #[test]
@@ -145,7 +152,7 @@ mod test {
             port: 1234,
         };
 
-        pi_camera.get_command("user", "passwd");
+        pi_camera.get_command("user", "passwd", "path");
     }
 
     #[test]

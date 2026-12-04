@@ -3,6 +3,12 @@ An ONVIF server for the Raspberry Pi Camera. Pronounced 'peeps'.
 
 ## Requirements
 
+### Pi Camera Adapter
+
+* [MediaMTX](https://github.com/bluenviron/mediamtx/releases) (`linux_armv6` for the Pi Zero W), installed on the `PATH`.
+
+pepys writes the MediaMTX configuration to a temporary file at start up, logs its name, and passes it to MediaMTX as `${config}`.
+
 ### Test Camera Adapter
 
 * The Live555rtsp server.
