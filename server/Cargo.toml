@@ -4,6 +4,8 @@ description = "An ONVIF server for the Raspberry Pi Camera"
 authors.workspace = true
 version.workspace = true
 edition.workspace = true
+readme.workspace = true
+repository.workspace = true
 
 [dependencies]
 chrono.workspace = true
@@ -36,3 +38,6 @@ ws_addr = {path = "../xsd_rs/ws_addr/"}
 
 [dev-dependencies]
 tempfile = "3.3.0"
+
+[lints]
+workspace = true

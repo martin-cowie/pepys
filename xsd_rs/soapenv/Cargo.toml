@@ -13,3 +13,6 @@ yaserde.workspace = true # TODO: bring this upto date - Specific version require
 yaserde_derive.workspace = true
 xsd-macro-utils.workspace = true
 xsd-types.workspace = true
+
+[lints]
+workspace = true

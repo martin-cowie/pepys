@@ -11,3 +11,6 @@ yaserde.workspace = true
 yaserde_derive.workspace = true
 xsd-macro-utils.workspace = true
 xsd-types.workspace = true
+
+[lints]
+workspace = true

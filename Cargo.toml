@@ -36,6 +36,11 @@ readme = "./README.md"
 repository = "https://github.com/martin-cowie/pepys"
 
 
+[workspace.lints.rust]
+# Raised by the code that yaserde_derive 0.7 generates. Remove once yaserde can
+# be upgraded; xsd-types currently holds it at 0.7.
+non_local_definitions = "allow"
+
 [workspace.dependencies]
 chrono = "0.4.22"
 # get_if_addrs = "0.5.3"

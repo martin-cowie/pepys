@@ -9,3 +9,6 @@ base64 = "0.13.0"
 sha1 = "0.10.5"
 yaserde.workspace = true
 yaserde_derive.workspace = true
+
+[lints]
+workspace = true
