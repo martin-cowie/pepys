@@ -1,0 +1,7 @@
+[alias]
+pi = "build --release --package pepys --target arm-unknown-linux-musleabihf"
+
+# Raspberry Pi Zero W (ARMv6, hard float). Statically linked against musl using
+# the linker shipped with Rust, so no external cross toolchain is needed.
+[target.arm-unknown-linux-musleabihf]
+linker = "rust-lld"
